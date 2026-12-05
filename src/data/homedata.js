@@ -25,7 +25,14 @@
 /* ---------- You ---------- */
 export const site = {
   name: 'Crown Ilesanmi',
-  title: 'Crown Ilesanmi — Frontend developer in Lagos',
+  jobTitle: 'Frontend Developer',
+  // Your live domain, no trailing slash. Used for canonical links, the
+  // sitemap, social cards and structured data.
+  url: 'https://crownilesanm.me',
+  // Browser-tab and Google title for the home page.
+  title: 'Crown Ilesanmi — Frontend Developer in Lagos | Web Apps & Websites',
+  // Image shown when a page is shared on social media (1200×630, in /public).
+  ogImage: '/og/default.png',
   description:
     'Frontend developer in Lagos, building websites and web apps that work, not just look good.',
   email: 'crownilesanmi.dev@gmail.com',
@@ -38,10 +45,26 @@ export const site = {
 // `href` starting with "#" scrolls to a section on the home page.
 export const nav = [
   { label: 'Work', href: '#work' },
+  { label: 'Notes', href: '/notes' }, // the blog: posts live in src/content/posts/
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
   { label: 'Résumé', href: site.cvUrl, external: true },
 ];
+
+/* ---------- Notes (the blog) ----------
+ * Each post is a Markdown file in src/content/posts/. See the README. */
+export const notes = {
+  title: 'Notes',
+  intro: 'Writing on pricing, building websites and web apps, and working as a freelance frontend developer.',
+  description:
+    'Notes by Crown Ilesanmi, a frontend developer in Lagos: honest pricing, how websites and web apps get built, and freelancing.',
+  // The box at the end of every post.
+  cta: {
+    heading: 'Work with me',
+    body: 'Need a website, a web app or a frontend developer for your product? Tell me what you are building.',
+    button: { label: 'Send a message', href: `mailto:${site.email}` },
+  },
+};
 
 /* ---------- Social links (footer) ---------- */
 export const socials = [
@@ -61,6 +84,8 @@ export const hero = {
   secondaryButton: { label: 'Download CV', href: site.cvUrl },
   photo: {
     src: '/images/ilesanmi.jpg',
+    // Optional smaller copy for phones (same photo, 720px wide).
+    srcSet: '/images/ilesanmi-720.jpg 720w, /images/ilesanmi.jpg 968w',
     alt: 'Crown Ilesanmi',
     caption: 'Ilesanmi in Lagos, 2026',
   },

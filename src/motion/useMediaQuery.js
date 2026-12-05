@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-/** Live boolean for a CSS media query. */
+/** Live boolean for a CSS media query. False on the server and the first render
+ *  (so prerendered HTML hydrates cleanly), then the real value. */
 export default function useMediaQuery(query) {
-  const get = () => typeof window !== 'undefined' && window.matchMedia(query).matches;
-  const [matches, setMatches] = useState(get);
+  const [matches, setMatches] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia(query);

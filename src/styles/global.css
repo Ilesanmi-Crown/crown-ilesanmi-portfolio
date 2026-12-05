@@ -1,3 +1,22 @@
+/* ---------- Fonts ----------
+ * Self-hosted (latin subset, from Google Fonts, SIL Open Font License), so no
+ * third-party request blocks the first paint. Preloaded in index.html. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900; /* variable font: every weight in one file */
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+
 /* ---------- Colour tokens ---------- */
 :root {
   --bg: #F5F1EA;       /* Paper */

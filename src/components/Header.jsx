@@ -61,7 +61,7 @@ export default function Header({ theme, variant = 'home' }) {
   });
 
   return (
-    <header ref={ref} className={`header header--${variant}`}>
+    <header ref={ref} className={`header header--${variant}`} data-intro="load">
       <div className={`header__inner ${variant === 'case' ? 'container-narrow' : 'container'}`}>
         <SmartLink href="/" className="header__brand">
           {site.name}
@@ -82,7 +82,13 @@ export default function Header({ theme, variant = 'home' }) {
               className={`header__nav ${open ? 'is-open' : ''}`}
             >
               {nav.map((item) => (
-                <SmartLink key={item.label} href={item.href} external={item.external} className="link-draw">
+                <SmartLink
+                  key={item.label}
+                  href={item.href}
+                  external={item.external}
+                  className="link-draw"
+                  aria-current={item.href.startsWith('/') && location.pathname.startsWith(item.href) ? 'page' : undefined}
+                >
                   {item.label}
                 </SmartLink>
               ))}

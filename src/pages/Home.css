@@ -121,6 +121,13 @@
   margin-bottom: 20px;
 }
 
+/* About: words fade from muted to ink as you scroll (--lit set by GSAP, 0 to 1). */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .lead-word {
+    color: color-mix(in srgb, var(--fg) calc(var(--lit, 1) * 100%), var(--muted));
+  }
+}
+
 /* ---------- Projects ---------- */
 .project {
   display: block;

@@ -33,7 +33,7 @@ const Rule = () => <span className="section__rule" aria-hidden="true" />;
 function Hero() {
   const ref = useRef(null);
 
-  useMotion(ref, ({ q, k, later }) => {
+  useMotion(ref, ({ q, k, desktop, later }) => {
     const heading = q('.hero__heading')[0];
     const frame = q('.hero__frame')[0];
     const img = q('.hero__frame img')[0];
@@ -44,7 +44,9 @@ function Hero() {
 
     // One load timeline. Starts right away; the headline joins once fonts are in.
     const tl = gsap.timeline({ defaults: { ease: EASE_IN } });
-    tl.add(revealImage(frame, img, { scale: 1.15 }), 0.2);
+    // On phones the photo sits below the intro and is the largest thing on
+    // screen: it shows straight away instead of waiting for a reveal.
+    if (desktop) tl.add(revealImage(frame, img, { scale: 1.15 }), 0.2);
     tl.fromTo(intro, { autoAlpha: 0, y: 16 * k }, { autoAlpha: 1, y: 0, duration: 0.6, clearProps: 'transform' }, 0.35);
     tl.fromTo(status, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.5);
     tl.fromTo(
@@ -59,7 +61,7 @@ function Hero() {
 
   return (
     <section ref={ref} id="top" className="hero">
-      <div className="hero__text">
+      <div className="hero__text" data-intro="load">
         <h1 className="hero__heading">{hero.heading}</h1>
         <p className="hero__intro">{hero.intro}</p>
         {hero.available && (
@@ -78,10 +80,16 @@ function Hero() {
         </div>
       </div>
       <figure className="hero__photo">
-        <div className="hero__frame media-frame">
-          <img src={hero.photo.src} alt={hero.photo.alt} />
+        <div className="hero__frame media-frame" data-intro="desktop">
+          <img
+            src={hero.photo.src}
+            srcSet={hero.photo.srcSet}
+            sizes={hero.photo.srcSet ? '(min-width: 768px) 460px, calc(100vw - 40px)' : undefined}
+            alt={hero.photo.alt}
+            fetchpriority="high"
+          />
         </div>
-        {hero.photo.caption && <figcaption>{hero.photo.caption}</figcaption>}
+        {hero.photo.caption && <figcaption data-intro="load">{hero.photo.caption}</figcaption>}
       </figure>
     </section>
   );
@@ -136,17 +144,20 @@ function About() {
   useMotion(ref, ({ q, k }) => {
     sectionIntro(ref.current, q);
 
-    // The lead sentence lights up word by word as you read down the section.
+    // The lead sentence lights up word by word, from muted grey to ink, as you
+    // read down the section. Colour rather than opacity, so every word keeps
+    // readable contrast (--lit mixes the two colours; see .lead-word in Home.css).
     SplitText.create(q('.lead')[0], {
       type: 'words',
+      wordsClass: 'lead-word',
       aria: 'none', // words stay real text; no aria-label on a <p>
       autoSplit: true,
       onSplit: (self) =>
         gsap.fromTo(
           self.words,
-          { opacity: 0.15 },
+          { '--lit': 0 },
           {
-            opacity: 1,
+            '--lit': 1,
             ease: 'none',
             stagger: 0.1,
             scrollTrigger: { trigger: ref.current, start: 'top 75%', end: 'center 45%', scrub: true },

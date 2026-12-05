@@ -86,11 +86,18 @@ const SplitText = ({
   const completedTextRef = useRef(null);
   const onCompleteRef = useRef(onLetterAnimationComplete);
   const liveRef = useRef({ trigger, hoverEffect, accentColor });
-  const [fontsLoaded, setFontsLoaded] = useState(fontsAreLoaded);
+  const [fontsLoaded, setFontsLoaded] = useState(false);
+  useIsoLayoutEffect(() => {
+    if (fontsAreLoaded()) setFontsLoaded(true);
+  }, []);
   // Local change: with reduced motion the heading is never hidden, not even while fonts load.
-  const [ready, setReady] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  );
+  // Prerendered pages show the text; it is hidden only from JS, before paint,
+  // while fonts load (never with reduced motion).
+  const [ready, setReady] = useState(true);
+  useIsoLayoutEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && !fontsAreLoaded()) setReady(false);
+  }, []);
 
   useIsoLayoutEffect(() => {
     onCompleteRef.current = onLetterAnimationComplete;

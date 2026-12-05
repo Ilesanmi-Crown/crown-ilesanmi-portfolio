@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Page from '../components/Page.jsx';
 import SmartLink from '../components/SmartLink.jsx';
 import NotFound from './NotFound.jsx';
-import { site, projects } from '../data/homedata.js';
+import { projects } from '../data/homedata.js';
 import {
   gsap, ScrollTrigger, useMotion, riseLines, riseHeadline, fadeUp, revealImage, parallax, onEnter, EASE_IN,
 } from '../motion/gsap.js';
@@ -27,14 +27,7 @@ function CaseStudyPage({ slug, theme }) {
   const ref = useRef(null);
   // Arrived by clicking a project image: the browser morphs it into place,
   // so the main image skips its own reveal.
-  const morphed = Boolean(state?.morph) && typeof document.startViewTransition === 'function';
-
-  useEffect(() => {
-    document.title = project ? `${project.name} — ${site.name}` : site.title;
-    return () => {
-      document.title = site.title;
-    };
-  }, [project]);
+  const morphed = Boolean(state?.morph) && typeof document !== 'undefined' && typeof document.startViewTransition === 'function';
 
   useMotion(ref, ({ q, k, desktop, later }) => {
     if (!q('.case__intro').length) return;
@@ -104,7 +97,7 @@ function CaseStudyPage({ slug, theme }) {
 
       <main ref={ref}>
         <div className="container-narrow">
-          <section className="case__intro">
+          <section className="case__intro" data-intro="load">
             {project.kicker && <p className="muted small">{project.kicker}</p>}
             <h1 className="case__title">{project.name}</h1>
             {project.tagline && <p className="case__tagline muted">{project.tagline}</p>}
@@ -123,9 +116,10 @@ function CaseStudyPage({ slug, theme }) {
 
         {image && (
           <div className="container">
-            <div className="case__hero-frame media-frame" style={{ viewTransitionName: MORPH_NAME }}>
+            <div className="case__hero-frame media-frame" style={{ viewTransitionName: MORPH_NAME }} data-intro="load">
               <img
                 className="case__hero-image"
+                fetchpriority="high"
                 src={image.src}
                 alt={image.alt}
                 style={{ objectPosition: image.position || 'top' }}

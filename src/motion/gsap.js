@@ -6,10 +6,14 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
+import { useEffect, useLayoutEffect } from 'react';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };
+
+/** useLayoutEffect in the browser, useEffect while prerendering (no warning). */
+export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 /* ---------- Tokens ---------- */
 export const EASE_IN = 'power3.out'; // entrances
@@ -32,7 +36,7 @@ export const prefersReducedMotion = () =>
  * SplitText must measure lines with the real fonts, so wait for them.
  * Capped so a slow font server never holds the page back for long. */
 let fontsPromise;
-export const fontsLoaded = () => !document.fonts || document.fonts.status === 'loaded';
+export const fontsLoaded = () => typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded';
 
 export function fontsReady(timeout = 1200) {
   if (!fontsPromise) {
