@@ -87,6 +87,7 @@ export default function markdownPosts() {
         date: date.iso,
         dateLabel: date.label,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+        draft: data.draft === true,
         readingTime: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),
         html,
       };

@@ -1,9 +1,9 @@
 /*
- * Build step 3 of 3 (see "build" in package.json):
+ * Build step 3 of 4 (see "build" in package.json):
  *   1. vite build                     -> dist/ (the browser app)
  *   2. vite build --ssr ...           -> dist-server/ (the same app, for Node)
- *   3. node scripts/prerender.js      -> one static HTML file per route,
- *                                        plus 404.html, sitemap.xml, robots.txt
+ *   3. node scripts/prerender.js      -> one static HTML file per route, plus 404.html
+ *   4. node scripts/generate-sitemap.js -> sitemap.xml (robots.txt is in public/)
  *
  * Each page gets its full content and its own <title>, description,
  * canonical link, Open Graph/Twitter tags and JSON-LD, so search engines and
@@ -18,7 +18,7 @@ const dist = path.join(root, 'dist');
 const serverDir = path.join(root, 'dist-server');
 
 const server = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
-const { render, getRoutes, getHead, headHtml, absoluteUrl, posts } = server;
+const { render, getRoutes, getHead, headHtml } = server;
 
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--head-->') || !template.includes('<!--app-->')) {
@@ -46,27 +46,6 @@ for (const url of routes) {
   await write(file, page(url));
 }
 await write('404.html', page('/404'));
-
-// sitemap.xml: every route; posts carry their date.
-const postDates = new Map(posts.map((p) => [`/notes/${p.slug}`, p.updated || p.date]));
-const today = new Date().toISOString().slice(0, 10);
-const sitemap = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.map((url) =>
-    [
-      '  <url>',
-      `    <loc>${absoluteUrl(url)}</loc>`,
-      `    <lastmod>${postDates.get(url) || today}</lastmod>`,
-      '  </url>',
-    ].join('\n')
-  ),
-  '</urlset>',
-  '',
-].join('\n');
-await write('sitemap.xml', sitemap);
-
-await write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`);
 
 await fs.rm(serverDir, { recursive: true, force: true });
 console.log(`Done: ${routes.length} pages.`);
