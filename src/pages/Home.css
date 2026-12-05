@@ -43,13 +43,12 @@
   margin: 0;
 }
 
-.hero__photo img {
-  display: block;
-  width: 100%;
+.hero__frame {
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+}
+
+.hero__frame img {
   object-position: center 30%;
-  border-radius: var(--radius);
 }
 
 .hero__photo figcaption {
@@ -59,9 +58,21 @@
 }
 
 /* ---------- Sections ---------- */
+/* The top border is a real element (.section__rule) so it can draw in.
+   A transparent border keeps the exact same height as before. */
 .section {
-  border-top: 1px solid var(--rule);
+  position: relative;
+  border-top: 1px solid transparent;
   padding: 40px 0 96px;
+}
+
+.section__rule {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
 }
 
 .section__head {
@@ -110,6 +121,13 @@
   margin-bottom: 20px;
 }
 
+/* About: words fade from muted to ink as you scroll (--lit set by GSAP, 0 to 1). */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .lead-word {
+    color: color-mix(in srgb, var(--fg) calc(var(--lit, 1) * 100%), var(--muted));
+  }
+}
+
 /* ---------- Projects ---------- */
 .project {
   display: block;
@@ -120,17 +138,81 @@
   opacity: 1;
 }
 
-.project:hover .project__image {
-  opacity: 0.9;
+.project__frame {
+  background: var(--card);
 }
 
-.project__image {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--card);
-  transition: opacity 0.2s;
+.project__zoom {
+  position: absolute;
+  inset: 0;
+}
+
+.project__name-text {
+  position: relative;
+  display: inline-block;
+}
+
+.project__arrow {
+  display: none; /* hover-only; see below */
+  position: absolute;
+  left: 100%;
+  top: 0.3em;
+  margin-left: 0.3em;
+  width: 0.6em;
+  height: 0.6em;
+  opacity: 0;
+}
+
+/* Desktop hover: image eases in, title nudges right, arrow appears. */
+@media (hover: hover) and (pointer: fine) {
+  .project__zoom {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .project__name-text,
+  .project__arrow {
+    transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+  }
+
+  .project__arrow {
+    display: block;
+    transform: translate(-6px, 6px);
+  }
+
+  .project:hover .project__zoom,
+  .project:focus-visible .project__zoom {
+    transform: scale(1.04);
+  }
+
+  .project:hover .project__name-text,
+  .project:focus-visible .project__name-text {
+    transform: translateX(4px);
+  }
+
+  .project:hover .project__arrow,
+  .project:focus-visible .project__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Touch: a quick press. */
+@media (hover: none) {
+  .project__frame {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .project:active .project__frame {
+    transform: scale(0.98);
+  }
+}
+
+/* Parallax room: the image is taller than its frame (desktop, motion on). */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .project__frame .project__image {
+    top: -7%;
+    height: 114%;
+  }
 }
 
 .project__caption {
@@ -153,7 +235,7 @@
   margin-bottom: 72px;
 }
 
-.project--large .project__image {
+.project--large .project__frame {
   aspect-ratio: 16 / 8;
 }
 
@@ -187,7 +269,7 @@
   gap: 56px 40px;
 }
 
-.project--small .project__image {
+.project--small .project__frame {
   aspect-ratio: 4 / 3;
 }
 
@@ -213,12 +295,39 @@
 }
 
 .timeline__item {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2px 16px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid transparent;
+}
+
+.timeline__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* Hover: the row's background fades to the card colour, extending a little past the text. */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: var(--radius);
+  background: var(--card);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-in-out);
+}
+
+.timeline__item:hover::before {
+  opacity: 1;
 }
 
 .timeline__title {
@@ -236,6 +345,21 @@
   background: var(--card);
   border-radius: var(--radius);
   padding: 28px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service,
+  .service__title {
+    transition: transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+
+  .service:hover {
+    transform: translateY(-4px);
+  }
+
+  .service:hover .service__title {
+    color: var(--green);
+  }
 }
 
 .service__title {
@@ -317,7 +441,7 @@
     margin-bottom: 56px;
   }
 
-  .project--large .project__image {
+  .project--large .project__frame {
     aspect-ratio: 4 / 3;
   }
 

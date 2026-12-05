@@ -99,4 +99,9 @@
   .header__nav a:last-child {
     border-bottom: 0;
   }
+
+  /* The menu rows have their own rules; no hover underline there. */
+  .header__nav a::after {
+    display: none;
+  }
 }

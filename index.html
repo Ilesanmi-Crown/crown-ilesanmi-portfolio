@@ -4,14 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Crown Ilesanmi — Frontend developer in Lagos</title>
-    <meta name="description" content="Frontend developer in Lagos, building websites and web apps that work, not just look good." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" />
+    <meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1814" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Crown Ilesanmi" />
+    <!--head-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Before first paint: apply a saved light/dark choice, and keep the few
+      // elements that animate in on load hidden until the app takes over
+      // (never with reduced motion; never for more than 3 seconds).
+      (function (d) {
+        var html = d.documentElement;
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+        } catch (e) {}
+        if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          html.classList.add('js-intro');
+          setTimeout(function () { html.classList.add('is-ready'); }, 3000);
+        }
+      })(document);
+    </script>
+    <style>
+      .js-intro:not(.is-ready) [data-intro='load'] { visibility: hidden; }
+      @media (min-width: 768px) { .js-intro:not(.is-ready) [data-intro='desktop'] { visibility: hidden; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

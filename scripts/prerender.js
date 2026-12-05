@@ -1,0 +1,51 @@
+/*
+ * Build step 3 of 4 (see "build" in package.json):
+ *   1. vite build                     -> dist/ (the browser app)
+ *   2. vite build --ssr ...           -> dist-server/ (the same app, for Node)
+ *   3. node scripts/prerender.js      -> one static HTML file per route, plus 404.html
+ *   4. node scripts/generate-sitemap.js -> sitemap.xml (robots.txt is in public/)
+ *
+ * Each page gets its full content and its own <title>, description,
+ * canonical link, Open Graph/Twitter tags and JSON-LD, so search engines and
+ * link previews see a finished page without running any JavaScript.
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const serverDir = path.join(root, 'dist-server');
+
+const server = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
+const { render, getRoutes, getHead, headHtml } = server;
+
+const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+if (!template.includes('<!--head-->') || !template.includes('<!--app-->')) {
+  throw new Error('dist/index.html is missing the <!--head--> or <!--app--> marker');
+}
+
+function page(url) {
+  const appHtml = render(url);
+  return template
+    .replace('<!--head-->', headHtml(getHead(url)))
+    .replace('<!--app-->', appHtml);
+}
+
+async function write(file, html) {
+  const out = path.join(dist, file);
+  await fs.mkdir(path.dirname(out), { recursive: true });
+  await fs.writeFile(out, html);
+  console.log(`  ${path.relative(root, out)}`);
+}
+
+console.log('Prerendering:');
+const routes = getRoutes();
+for (const url of routes) {
+  const file = url === '/' ? 'index.html' : `${url.slice(1)}/index.html`;
+  await write(file, page(url));
+}
+await write('404.html', page('/404'));
+
+await fs.rm(serverDir, { recursive: true, force: true });
+console.log(`Done: ${routes.length} pages.`);

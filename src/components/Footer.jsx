@@ -9,7 +9,7 @@ export default function Footer() {
       </span>
       <span className="footer__links">
         {socials.map((s) => (
-          <SmartLink key={s.label} href={s.href}>
+          <SmartLink key={s.label} href={s.href} className="link-draw">
             {s.label}
           </SmartLink>
         ))}
