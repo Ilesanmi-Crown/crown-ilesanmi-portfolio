@@ -41,7 +41,8 @@ for (const file of files) {
   const { data } = matter(await fs.readFile(path.join(postsDir, file), 'utf8'));
   if (data.draft === true) continue;
   if (!data.slug || !data.date) throw new Error(`${file}: front matter needs "slug" and "date"`);
-  posts.push({ slug: String(data.slug), date: ymd(data.date) });
+  // lastmod: when the post last changed (dateModified), else when it was published.
+  posts.push({ slug: String(data.slug), date: ymd(data.dateModified || data.date) });
 }
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 

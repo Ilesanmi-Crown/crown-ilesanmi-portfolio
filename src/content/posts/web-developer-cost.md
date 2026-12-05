@@ -1,12 +1,13 @@
 ---
 title: "How Much Does It Cost to Hire a Web Developer? Websites and Web Apps Explained"
-description: "A freelance frontend developer's honest pricing: what $500 gets you, what pushes the price to $700–$1,500, ongoing costs, timelines and how payment works."
+description: "A freelance frontend developer's honest pricing: what $500 gets you, what pushes the price above $700, ongoing costs, timelines and how payment works."
 date: 2026-12-05
+dateModified: 2026-12-05
 slug: web-developer-cost
 tags: [pricing, web development, freelancing]
 ---
 
-Hiring me as your web developer starts at $500 for a small website, and larger builds usually land between $700 and $1,500. Web apps and custom interfaces are quoted per project, based on what they need to do.
+Hiring me as your web developer starts at $500 for a small website, and larger builds start from $700, priced by scope. Web apps and custom interfaces are quoted per project, based on what they need to do.
 
 I'm Crown Ilesanmi, a frontend developer. I build web apps and user interfaces, from an offline-first AI study app to sites for businesses and nonprofits. This is exactly how I price my work, so you know what you're paying for before we talk.
 
@@ -22,7 +23,7 @@ The starting package is a small, hand-coded site, built with the same care as my
 
 $500 is the floor, not a fixed price. A project that solves a bigger problem for your business, or needs more work, is priced to match.
 
-## What pushes the price to $700–$1,500
+## What pushes the price above $700
 
 Larger projects include everything in the $500 package, plus one or more of these:
 

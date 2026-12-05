@@ -79,6 +79,8 @@ export default function markdownPosts() {
       const html = createMarked().parse(content);
       const words = stripTags(html).split(/\s+/).filter(Boolean).length;
       const date = toDate(data.date, file);
+      // Optional: when the post was last changed. Defaults to the publish date.
+      const modified = data.dateModified ? toDate(data.dateModified, file) : date;
 
       const post = {
         title: String(data.title),
@@ -86,6 +88,7 @@ export default function markdownPosts() {
         slug: String(data.slug),
         date: date.iso,
         dateLabel: date.label,
+        dateModified: modified.iso,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
         draft: data.draft === true,
         readingTime: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),

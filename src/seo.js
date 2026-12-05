@@ -62,6 +62,7 @@ export function getHead(pathname) {
       description: post.description,
       type: 'article',
       published: post.date,
+      modified: post.dateModified,
       tags: post.tags,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -69,7 +70,7 @@ export function getHead(pathname) {
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        dateModified: post.updated || post.date,
+        dateModified: post.dateModified,
         author: { '@type': 'Person', name: site.name, url: site.url },
         publisher: { '@type': 'Person', name: site.name, url: site.url, image: absoluteUrl('/images/ilesanmi.jpg') },
         url,
@@ -123,6 +124,7 @@ export function headTags(head) {
     ['name', 'twitter:url', url],
   ];
   if (head.published) meta.push(['property', 'article:published_time', head.published]);
+  if (head.modified) meta.push(['property', 'article:modified_time', head.modified]);
   (head.tags || []).forEach((t) => meta.push(['property', 'article:tag', t]));
   return { title: head.title, canonical: url, meta, jsonLd: head.jsonLd };
 }
