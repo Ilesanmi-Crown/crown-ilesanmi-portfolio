@@ -28,3 +28,27 @@ I'm a self-taught frontend developer in Lagos, Nigeria, studying Economics at th
 ```bash
 npm install
 npm run dev
+npm run build    # production build in dist/
+```
+
+## Editing content
+All text, links, images and projects live in **`src/data/homedata.js`**.
+To add a project, copy the PROJECT TEMPLATE at the bottom of that file into
+the `projects` array. It shows up in "Selected work" and gets its own page at
+`/work/<slug>`. Put images in `public/images/`.
+
+My CV is at `public/files/crown-ilesanmi-cv.pdf`. To update it, replace that file
+with a new one of the same name (or change `site.cvUrl`).
+
+## Project structure
+```
+src/
+  data/homedata.js        all site content
+  pages/Home.jsx          home page sections
+  pages/CaseStudy.jsx     one template for every project page
+  components/             Header, Footer, ProjectCard, ThemeToggle, SmartLink
+  styles/global.css       colours (light + dark), type, buttons
+  hooks/useTheme.js       dark mode: follows the system, toggle remembers a choice
+```
+
+`vercel.json` sends every route to `index.html`, so `/work/lightout` works on Vercel.

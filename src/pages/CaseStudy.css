@@ -1,0 +1,199 @@
+.case {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.case__intro {
+  padding: 56px 0 40px;
+}
+
+.case__intro > .small {
+  margin-bottom: 10px;
+}
+
+.case__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.case__tagline {
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin-bottom: 36px;
+}
+
+.case__details {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.case__details dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.case__hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0E0E0E;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.case__section {
+  padding-top: 56px;
+}
+
+.case__section:first-child {
+  padding-top: 72px;
+}
+
+.case__section p + p {
+  margin-top: 14px;
+}
+
+.case__heading {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+/* How it works */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.steps__item {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.steps__number {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1C1A17;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps__title {
+  font-weight: 600;
+}
+
+/* What I built */
+.built {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Screens */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  padding-top: 48px;
+}
+
+.screens__item {
+  margin: 0;
+}
+
+.screens__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.screens__item figcaption {
+  margin-top: 8px;
+}
+
+.screens__placeholder {
+  aspect-ratio: 4 / 3;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Next project */
+.next-project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 72px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.next-project__label {
+  display: block;
+}
+
+.next-project__name {
+  display: block;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+@media (max-width: 600px) {
+  .case__intro {
+    padding: 32px 0 32px;
+  }
+
+  .case__tagline {
+    font-size: 18px;
+  }
+
+  .case__heading {
+    font-size: 32px;
+  }
+
+  .next-project__name {
+    font-size: 30px;
+  }
+}
+
+.case__section .steps__item p + p {
+  margin-top: 2px;
+}

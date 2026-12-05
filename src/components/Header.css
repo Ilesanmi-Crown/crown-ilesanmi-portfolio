@@ -1,0 +1,102 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--header-h);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header--case .header__inner {
+  border-bottom-color: transparent;
+}
+
+.header__brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 15px;
+  margin-left: auto;
+}
+
+.header__nav a,
+.header__back {
+  text-decoration: none;
+}
+
+.header__back {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-button.header__menu {
+  display: none;
+}
+
+/* Phones: nav collapses behind the menu button */
+@media (max-width: 720px) {
+  :root {
+    --header-h: 76px;
+  }
+
+  .header__brand {
+    font-size: 24px;
+  }
+
+  .icon-button.header__menu {
+    display: inline-flex;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .header__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 8px 20px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    font-size: 18px;
+  }
+
+  .header__nav.is-open {
+    display: flex;
+  }
+
+  .header__nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header__nav a:last-child {
+    border-bottom: 0;
+  }
+}
