@@ -52,3 +52,12 @@ src/
 ```
 
 `vercel.json` sends every route to `index.html`, so `/work/lightout` works on Vercel.
+
+## Motion
+Built with [GSAP](https://gsap.com) (ScrollTrigger, SplitText, `useGSAP`), [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling, and two [React Bits](https://reactbits.dev) components (SplitText for "Get in touch", Magnet for "Send a message", plain-CSS versions in `src/components/reactbits/`).
+
+- `src/motion/gsap.js` registers the plugins once and holds the shared helpers (line reveals, rule draws, image reveals, parallax).
+- `src/motion/SmoothScroll.jsx` runs Lenis on GSAP's ticker.
+- `src/motion/transitions.js` handles page transitions (View Transitions API, with a fade fallback).
+- With **reduced motion** on, there is no smooth scroll, parallax or text splitting, and everything shows immediately.
+- Nothing is hidden in CSS: initial states are set from JavaScript, so content still shows if a script fails.

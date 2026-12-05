@@ -1,25 +1,29 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
 import NotFound from './pages/NotFound.jsx';
 import useTheme from './hooks/useTheme.js';
+import SmoothScroll, { scrollToTarget } from './motion/SmoothScroll.jsx';
+import { ScrollTrigger, fontsReady } from './motion/gsap.js';
 import { site } from './data/homedata.js';
 
-// Scroll to a #section after navigating, or to the top on a new page.
+// On a new page: jump to its #section, or to the top. Runs before paint, so
+// the page is already in place when it fades in. Same-page # links scroll
+// themselves (see SmartLink) and mark the navigation as handled.
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state, key } = useLocation();
 
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) {
-        el.scrollIntoView();
-        return;
-      }
+  useLayoutEffect(() => {
+    if (state?.handled) return;
+    if (hash && document.getElementById(hash.slice(1))) {
+      scrollToTarget(hash, { immediate: true });
+    } else {
+      scrollToTarget(0, { immediate: true });
     }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    ScrollTrigger.refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, hash, key]);
 
   return null;
 }
@@ -29,10 +33,13 @@ export default function App() {
 
   useEffect(() => {
     document.title = site.title;
+    // Real fonts can change line breaks and heights: re-measure triggers.
+    fontsReady().then(() => ScrollTrigger.refresh());
   }, []);
 
   return (
     <>
+      <SmoothScroll />
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home theme={themeControls} />} />
