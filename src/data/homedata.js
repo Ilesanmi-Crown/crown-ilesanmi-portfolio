@@ -33,8 +33,10 @@ export const site = {
   title: 'Crown Ilesanmi — Frontend Developer in Lagos | Web Apps & Websites',
   // Image shown when a page is shared on social media (1200×630, in /public).
   ogImage: '/og/default.png',
+  // Home page description for Google and social cards. Keep it 100–160
+  // characters: the build stops if any page's description is outside that.
   description:
-    'Frontend developer in Lagos, building websites and web apps that work, not just look good.',
+    'Crown Ilesanmi is a frontend developer in Lagos building fast, accessible web apps and websites with React for startups, businesses and nonprofits.',
   email: 'crownilesanmi.dev@gmail.com',
   // Put your CV in /public/files/ with this exact name, or change the path.
   cvUrl: '/files/crown-ilesanmi-cv.pdf',

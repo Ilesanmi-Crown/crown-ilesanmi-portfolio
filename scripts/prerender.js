@@ -25,10 +25,19 @@ if (!template.includes('<!--head-->') || !template.includes('<!--app-->')) {
   throw new Error('dist/index.html is missing the <!--head--> or <!--app--> marker');
 }
 
+// Google shows about 160 characters; under 100 wastes the space.
+const tooShortOrLong = [];
+const checkDescription = (url, { description }) => {
+  const n = [...description].length;
+  if (n < 100 || n > 160) tooShortOrLong.push(`${url} (${n} characters)`);
+};
+
 function page(url) {
   const appHtml = render(url);
+  const head = getHead(url);
+  checkDescription(url, head);
   return template
-    .replace('<!--head-->', headHtml(getHead(url)))
+    .replace('<!--head-->', headHtml(head))
     .replace('<!--app-->', appHtml);
 }
 
@@ -46,6 +55,10 @@ for (const url of routes) {
   await write(file, page(url));
 }
 await write('404.html', page('/404'));
+
+if (tooShortOrLong.length) {
+  throw new Error(`Meta descriptions must be 100–160 characters. Fix: ${tooShortOrLong.join(', ')}`);
+}
 
 await fs.rm(serverDir, { recursive: true, force: true });
 console.log(`Done: ${routes.length} pages.`);
