@@ -193,7 +193,9 @@ export const projects = [
       alt: 'Chresthos Foundation homepage',
       position: 'top',
     },
-    problem: ['[What the foundation needed and why.]'],
+    problem: [
+      "Chresthos supports children, young people and communities across Nigeria, but they had no website. They needed a site that explains their mission clearly, builds trust with donors, and makes it easy to get involved or donate.",
+    ],
     steps: [],
     built: [
       'Designed and developed the full website, from the design brief to the live site.',
@@ -201,7 +203,9 @@ export const projects = [
       'End-to-end delivery, including deployment on Vercel.',
     ],
     screens: [],
-    learned: ['[What you learned on this project.]'],
+    learned: [
+      "Designing for a nonprofit is about trust. Real photos, a clear mission and obvious ways to help matter more than effects. I also took the project from brief to a live, search-friendly site on Vercel, which taught me to plan SEO from the start instead of adding it at the end.",
+    ],
   },
 
   {
@@ -229,7 +233,9 @@ export const projects = [
       alt: 'O.C. Tech homepage with a forklift',
       position: 'center',
     },
-    problem: ['[What the company needed and why.]'],
+    problem: [
+      "O.C. Tech sells and services forklifts, cranes, generators, solar street lights and spare parts, but customers had no easy way to see what they offer online. They needed a simple site that shows their products and services and gets buyers talking to them fast.",
+    ],
     steps: [],
     built: [
       'A responsive single-page site with services and products sections.',
@@ -238,7 +244,9 @@ export const projects = [
       'Delivered live at octechnig.com.',
     ],
     screens: [],
-    learned: ['[What you learned on this project.]'],
+    learned: [
+      "For this business, the best feature was the simplest: a WhatsApp button, because that's how their customers already prefer to talk. Keeping it to one fast page with a map link meant a buyer could go from finding them to messaging them in seconds.",
+    ],
   },
 ];
 
