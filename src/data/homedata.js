@@ -155,9 +155,22 @@ export const projects = [
       'An offline-first PWA stored in IndexedDB, protected by Firebase App Check and deployed to Firebase Hosting with GitHub Actions.',
     ],
     // Give a `src` to show a real screenshot; without one a labelled placeholder shows.
+    // `width` and `height` (the image's pixel size) keep it uncropped.
     screens: [
-      { caption: 'Uploading notes', src: '', alt: '' },
-      { caption: 'Quiz working offline', src: '', alt: '' },
+      {
+        caption: 'Uploading notes',
+        src: '/images/lightout-new-pack.jpg',
+        width: 720,
+        height: 737,
+        alt: 'Lightout’s New study pack screen: a pack titled Concept of accounting, course code Acc201, with ten Word and PDF files uploaded and ready, and a Build pack button.',
+      },
+      {
+        caption: 'Quiz on a study pack',
+        src: '/images/lightout-quiz.jpg',
+        width: 720,
+        height: 696,
+        alt: 'Lightout quiz on the ECO 241 Health economics pack: question 1 of 10 asks what economic factor drives the emigration of Nigerian doctors and nurses, with a box to answer in your own words and a Mark my answer button.',
+      },
     ],
     learned: [
       "Splitting the work between the cloud and the device was the hardest part: deciding what Gemini builds once online, and what Gemini Nano can handle offline without breaking. I also learned to design for failure first. Retries, a fallback model and saving everything locally made the app feel reliable on a bad network. Next, I'm adding a simpler offline mode, with flashcards and self-marked answers, for phones that can't run Gemini Nano, so Lightout works for every student.",

@@ -133,8 +133,17 @@
 }
 
 .screens__frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 3; /* a screen's own width/height (homedata.js) overrides this */
   border: 1px solid var(--rule);
+}
+
+.screens__frame img {
+  object-position: top;
+}
+
+/* Side-by-side shots of different heights line up at the top. */
+.screens {
+  align-items: start;
 }
 
 .screens__item figcaption {

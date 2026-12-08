@@ -171,8 +171,18 @@ function CaseStudyPage({ slug, theme }) {
               {project.screens.map((s) =>
                 s.src ? (
                   <figure key={s.caption} className="screens__item">
-                    <div className="screens__frame media-frame">
-                      <img src={s.src} alt={s.alt || s.caption} loading="lazy" />
+                    <div
+                      className="screens__frame media-frame"
+                      style={s.width && s.height ? { aspectRatio: `${s.width} / ${s.height}` } : undefined}
+                    >
+                      <img
+                        src={s.src}
+                        alt={s.alt || s.caption}
+                        width={s.width}
+                        height={s.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <figcaption className="muted small">{s.caption}</figcaption>
                   </figure>
