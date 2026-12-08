@@ -71,7 +71,7 @@ export const notes = {
 /* ---------- Social links (footer) ---------- */
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/Ilesanmi-Crown' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/crown-ilesanmi' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/crown-ilesanmi-3898212b0' },
   { label: 'Email', href: `mailto:${site.email}` },
 ];
 
