@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import App from './App.jsx';
 
-export { getRoutes, getHead, headHtml } from './seo.js';
+export { getRoutes, getHiddenRoutes, getHead, headHtml } from './seo.js';
 
 export function render(url) {
   return renderToString(

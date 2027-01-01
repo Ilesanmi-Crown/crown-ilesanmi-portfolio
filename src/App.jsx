@@ -5,6 +5,7 @@ import CaseStudy from './pages/CaseStudy.jsx';
 import Notes from './pages/Notes.jsx';
 import Note from './pages/Note.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Checklist from './pages/Checklist.jsx';
 import Head from './components/Head.jsx';
 import useTheme from './hooks/useTheme.js';
 import SmoothScroll, { scrollToTarget } from './motion/SmoothScroll.jsx';
@@ -62,6 +63,8 @@ export default function App() {
         <Route path="/work/:slug" element={<CaseStudy theme={themeControls} />} />
         <Route path="/notes" element={<Notes theme={themeControls} />} />
         <Route path="/notes/:slug" element={<Note theme={themeControls} />} />
+        {/* Hidden: reached only from Medium links, never linked from the site. */}
+        <Route path="/checklist" element={<Checklist theme={themeControls} />} />
         <Route path="*" element={<NotFound theme={themeControls} />} />
       </Routes>
       <Hydrated />

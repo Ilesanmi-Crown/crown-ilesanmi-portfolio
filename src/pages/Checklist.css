@@ -1,0 +1,294 @@
+/* ---------- /checklist: hidden signup page (mobile first) ---------- */
+
+.checklist-col {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+
+.signup__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 9vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+
+.signup__title:focus {
+  outline: none;
+}
+
+.signup__intro {
+  font-size: 18px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+/* ----- Form ----- */
+.signup__form {
+  padding: 24px 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.field + .field {
+  margin-top: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.field__hint {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming in on focus */
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--fg);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #B42318;
+}
+
+.field__error,
+.signup__status:not(:empty) {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #B42318;
+}
+
+:root[data-theme='dark'] .field__error,
+:root[data-theme='dark'] .signup__status:not(:empty) {
+  color: #FDA29B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .field__error,
+  :root:not([data-theme='light']) .signup__status:not(:empty) {
+    color: #FDA29B;
+  }
+
+  :root:not([data-theme='light']) .field input[aria-invalid='true'] {
+    border-color: #FDA29B;
+  }
+}
+
+:root[data-theme='dark'] .field input[aria-invalid='true'] {
+  border-color: #FDA29B;
+}
+
+.signup__button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 24px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.signup__button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.signup__note {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.signup__status:empty {
+  display: none;
+}
+
+/* ----- After signup: the checklist ----- */
+.result__thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.result__thanks::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.check-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.check-list__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 22px 1fr;
+  gap: 0 10px;
+  align-items: start;
+  padding: 14px 0;
+  font-size: 17px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* The real checkbox stays for keyboards and screen readers; the drawn box shows its state. */
+.check-list__item input {
+  position: absolute;
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  top: 14px;
+  left: 0;
+}
+
+.check-list__box {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 1px solid var(--fg);
+  border-radius: 3px;
+  transition: background-color 0.15s var(--ease-out);
+}
+
+.check-list__item input:checked + .check-list__box {
+  background: var(--btn);
+  border-color: var(--btn);
+}
+
+.check-list__item input:checked + .check-list__box::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--btn-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.check-list__item input:focus-visible + .check-list__box {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.check-list__num {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.score {
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.score__total {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.score__total strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+}
+
+.score__bands {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.score__bands strong {
+  display: inline-block;
+  min-width: 48px;
+  font-weight: 600;
+}
+
+.score__bands .is-current {
+  color: var(--fg);
+}
+
+.score__bands .is-current::after {
+  content: ' ← you';
+  color: var(--muted);
+}
+
+.result__outro {
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.result__outro a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.result__outro a:hover {
+  opacity: 1;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 720px) {
+  .checklist-col {
+    padding-top: 64px;
+  }
+
+  .signup__form {
+    padding: 32px;
+  }
+}

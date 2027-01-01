@@ -17,7 +17,7 @@ const person = {
   sameAs: socials.filter((s) => s.href.startsWith('http')).map((s) => s.href),
 };
 
-/** Every page that should exist as a static HTML file (and in the sitemap). */
+/** Public pages: each one is a static HTML file (and is in the sitemap). */
 export function getRoutes() {
   return [
     '/',
@@ -25,6 +25,12 @@ export function getRoutes() {
     ...posts.map((p) => `/notes/${p.slug}`),
     ...projects.map((p) => `/work/${p.slug}`),
   ];
+}
+
+/** Pages that exist as static HTML files but are hidden: not linked from the
+ *  site, not in the sitemap, and marked noindex. */
+export function getHiddenRoutes() {
+  return ['/checklist'];
 }
 
 /** Head data for a path. Unknown paths get the "not found" page's head. */
@@ -79,6 +85,16 @@ export function getHead(pathname) {
         keywords: post.tags.join(', '),
         inLanguage: 'en',
       },
+    };
+  }
+
+  if (path === '/checklist') {
+    return {
+      ...base,
+      title: `Free 2027 Website Checklist — ${site.name}`,
+      description:
+        'Get the free 2027 Website Checklist: ten quick checks that show whether your website is winning customers or losing them, with a simple score.',
+      noindex: true,
     };
   }
 

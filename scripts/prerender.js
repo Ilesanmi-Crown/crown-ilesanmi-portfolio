@@ -18,7 +18,7 @@ const dist = path.join(root, 'dist');
 const serverDir = path.join(root, 'dist-server');
 
 const server = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href);
-const { render, getRoutes, getHead, headHtml } = server;
+const { render, getRoutes, getHiddenRoutes, getHead, headHtml } = server;
 
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--head-->') || !template.includes('<!--app-->')) {
@@ -49,7 +49,8 @@ async function write(file, html) {
 }
 
 console.log('Prerendering:');
-const routes = getRoutes();
+// Public pages, plus hidden ones (noindex, not linked, not in the sitemap).
+const routes = [...getRoutes(), ...getHiddenRoutes()];
 for (const url of routes) {
   const file = url === '/' ? 'index.html' : `${url.slice(1)}/index.html`;
   await write(file, page(url));
